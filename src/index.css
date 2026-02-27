@@ -1,0 +1,281 @@
+/* ================= GLOBAL ================= */
+
+html{
+  scroll-behavior:smooth;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Space Grotesk', sans-serif;
+}
+
+body{
+  background:#05070d;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ================= ANIMATED BACKGROUND ================= */
+
+.container::before,
+.container::after{
+  content:"";
+  position:fixed;
+  width:600px;
+  height:600px;
+  filter:blur(130px);
+  z-index:-1;
+}
+
+.container::before{
+  background:radial-gradient(circle,#00ffd5,transparent 60%);
+  top:-200px;
+  left:-200px;
+  animation:move1 12s infinite alternate ease-in-out;
+}
+
+.container::after{
+  background:radial-gradient(circle,#ff0066,transparent 60%);
+  bottom:-200px;
+  right:-200px;
+  animation:move2 14s infinite alternate ease-in-out;
+}
+
+@keyframes move1{
+  to{transform:translate(250px,150px);}
+}
+
+@keyframes move2{
+  to{transform:translate(-250px,-150px);}
+}
+
+/* ================= MOUSE GLOW FOLLOW ================= */
+
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  background:radial-gradient(
+    circle 250px at var(--x) var(--y),
+    rgba(0,255,213,.15),
+    transparent 40%
+  );
+  z-index:0;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 60px;
+  margin:20px 40px;
+  border-radius:50px;
+  backdrop-filter:blur(20px);
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+}
+
+.navLinks a{
+  margin-left:30px;
+  text-decoration:none;
+  color:white;
+  transition:.3s;
+  padding:6px 12px;
+  border-radius:20px;
+}
+
+.navLinks a:hover{
+  color:#00ffd5;
+}
+
+.navLinks a.active{
+  color:#00ffd5;
+  background:rgba(0,255,213,.2);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+  text-align:center;
+  padding:160px 20px;
+}
+
+.hero h1{
+  font-size:70px;
+  background:linear-gradient(90deg,#fff,#00ffd5);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero h2{
+  margin:20px 0;
+  font-weight:500;
+}
+
+/* ================= BUTTON ================= */
+
+.resumeBtn{
+  display:inline-block;
+  margin-top:30px;
+  padding:12px 30px;
+  border-radius:30px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.2);
+  color:white;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.resumeBtn:hover{
+  background:#00ffd5;
+  color:black;
+  box-shadow:0 0 25px #00ffd5;
+}
+
+/* ================= SKILLS ================= */
+
+.skills{
+  text-align:center;
+  padding:100px 20px;
+}
+
+.skills h2{
+  font-size:42px;
+  margin-bottom:50px;
+}
+
+.skillBox{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.skillBox span{
+  padding:12px 25px;
+  border-radius:30px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  transition:.3s;
+}
+
+.skillBox span:hover{
+  background:#00ffd5;
+  color:black;
+  transform:translateY(-5px);
+}
+
+/* ================= PROJECTS ================= */
+
+.projects{
+  padding:100px 20px;
+  text-align:center;
+}
+
+.projects h2{
+  font-size:42px;
+  margin-bottom:50px;
+}
+
+.projectGrid{
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.projectCard{
+  width:320px;
+  padding:30px;
+  border-radius:25px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.1);
+  transition:.4s;
+  transform-style:preserve-3d;
+}
+
+.projectCard:hover{
+  transform:
+    rotateX(8deg)
+    rotateY(-8deg)
+    scale(1.05);
+  box-shadow:0 30px 60px rgba(0,255,213,.3);
+}
+
+/* ================= CONTACT ================= */
+
+.contact{
+  text-align:center;
+  padding:100px 20px;
+}
+
+.contact h2{
+  font-size:42px;
+  margin-bottom:40px;
+}
+
+/* ================= SCROLL REVEAL ================= */
+
+.hidden{
+  opacity:0;
+  transform:translateY(60px);
+  transition:1s;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ================= LOADER ================= */
+
+.loader{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#05070d;
+}
+
+.spinner{
+  width:60px;
+  height:60px;
+  border:5px solid transparent;
+  border-top:5px solid #00ffd5;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  100%{transform:rotate(360deg);}
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+  .navbar{
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .hero h1{
+    font-size:42px;
+  }
+
+  .projectGrid{
+    flex-direction:column;
+    align-items:center;
+  }
+}
